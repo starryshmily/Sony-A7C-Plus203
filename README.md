@@ -2,7 +2,7 @@
 
 **仅供已经安装兼容 SD-Boot 的 ILCE-7C 使用。** 本包是 SD 卡端的插件和资源，不含机身安装程序。菜单里的「A7C II」指界面风格，机型仍是初代 α7C。未在 α7C II、α7CR 或其他固件上验证。
 
-从 [Releases](https://github.com/starryshmily/sony-a7c-fw203-sd/releases/latest) 下载名称带有 `SD-21SFX` 的 ZIP。GitHub 自动生成的 Source code 压缩包不能直接装卡。
+从 [Releases](https://github.com/starryshmily/Sony-A7C-Plus203/releases/latest) 下载名称带有 `SD-21SFX` 的 ZIP。GitHub 自动生成的 Source code 压缩包不能直接装卡。
 
 ## 解决了哪些问题
 
