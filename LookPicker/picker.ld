@@ -2,7 +2,6 @@ ENTRY(render)
 SECTIONS {
  . = 0;
  .ui : { *(.text*) *(.rodata*) }
- .lpversion 0x4fc0 : { KEEP(*(.lpversion)) }
  . = 0x5000;
  .original : { *(.original) }
  /DISCARD/ : { *(.ARM.exidx*) *(.comment*) *(.note*) }

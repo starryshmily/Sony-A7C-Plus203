@@ -42,7 +42,10 @@ bl release_touch
 b.w finish
 .incbin "stable.bin",0x6202,0x63dc-0x6202
 bl cleanup
-.incbin "stable.bin",0x63e0,0x7bf0-0x63e0
+.incbin "stable.bin",0x63e0,0x6f66-0x63e0
+b.w rear_wheel
+resume_event:
+.incbin "stable.bin",0x6f6a,0x7bf0-0x6f6a
 .rept 3
 .word 0x02066025
 .endr
@@ -71,3 +74,25 @@ native_pos:
 .hidden sony
 sony:
 .word 0x05e34e0d,0x05e350f7,0x05e34dc5,0x05e34d3f,0x05e350af,0x05e34a11
+
+.text
+.thumb_func
+rear_wheel:
+@ Translate only the local dispatch value. Leave the Sony event intact.
+ldr.w r5,[r8,#4]
+ldr r2,[r3,#0x1c]
+cbz r2,done
+ldr r2,=0x1507004a
+cmp r5,r2
+beq clockwise
+adds r2,#1
+cmp r5,r2
+bne done
+ldr r5,=0x150100a2
+b done
+clockwise:
+ldr r5,=0x15010092
+done:
+b.w resume_event
+.ltorg
+.section .rodata

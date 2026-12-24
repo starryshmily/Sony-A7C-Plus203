@@ -14,7 +14,7 @@ import version
 HERE = Path(__file__).resolve().parent
 KEY = "mods/LookPicker.mod"
 BASE = "5d17408ef273dacd4a5352ac8a7e17b1b8974351484b44c2fd21b25308b400bd"
-RELEASE = "9df37d58fb238eb067dc23024249a7bc442a1ba1b1c8ba758262b3bba668d4c4"
+RELEASE = "3b4669eba01f6f91d6af91a358c6ce5009e66c84ddd907b372750117e37ebd55"
 
 
 def main():
@@ -42,9 +42,9 @@ def main():
             shutil.copyfile(HERE / name, work / name)
         for src in HERE.glob("*.inc"):
             shutil.copyfile(src, work / src.name)
-        with (work / "picker.c").open("a") as source:
+        with (work / "picker.s").open("a") as source:
             marker = version.PREFIX.decode("ascii") + version.VERSION
-            source.write(f'\n__attribute__((used,section(".lpversion"))) const char lp_version[] = "{marker}";\n')
+            source.write(f'.asciz "{marker}"\n')
         built = look_style.restyle(data, smod, work)
         assert version.identify(built) == version.VERSION
         digest = hashlib.sha256(built).hexdigest()

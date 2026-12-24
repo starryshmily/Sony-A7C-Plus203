@@ -11,7 +11,7 @@ def restyle(b,smod,d):
  n=0x5000
  assert len(data)==68680+n
  changed=set()
- for lo,hi in [(0x58e6,0x58ea),(0x63dc,0x63e0),(13288,13292),(13636,13640),(15096,15100),(15774,15778),(20400,20404),(0x301a,0x3024),(0x327c,0x3280),(0x5348,0x5354),(0x5e5c,0x5e6a),(0x61f8,0x6202),(0x7bf0,0x7c38)]:changed.update(range(lo,hi))
+ for lo,hi in [(0x6f66,0x6f6a),(0x58e6,0x58ea),(0x63dc,0x63e0),(13288,13292),(13636,13640),(15096,15100),(15774,15778),(20400,20404),(0x301a,0x3024),(0x327c,0x3280),(0x5348,0x5354),(0x5e5c,0x5e6a),(0x61f8,0x6202),(0x7bf0,0x7c38)]:changed.update(range(lo,hi))
  assert all(i in changed or u==v for i,(u,v) in enumerate(zip(old,data[n:])))
  h=bytearray(b[:108]);tail=bytearray(b[108+68680:])
  struct.pack_into("<I",h,52,0x48000)

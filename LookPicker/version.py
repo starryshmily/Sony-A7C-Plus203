@@ -5,7 +5,7 @@ import re
 import sys
 import smod
 
-VERSION = "V1.0.0-release"
+VERSION = "V1.0.1-release"
 PREFIX = b"Plus203 LookPickerNext "
 PATCH15 = "4eaf3421ed38f8995bdafb0f1e4265cf7c3ac13871f73eae9710117a5f87bbe6"
 
