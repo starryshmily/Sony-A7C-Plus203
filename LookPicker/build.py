@@ -9,17 +9,18 @@ from pathlib import Path
 
 import look_style
 import smod
+import version
 
 HERE = Path(__file__).resolve().parent
 KEY = "mods/LookPicker.mod"
 BASE = "5d17408ef273dacd4a5352ac8a7e17b1b8974351484b44c2fd21b25308b400bd"
-RELEASE = "4eaf3421ed38f8995bdafb0f1e4265cf7c3ac13871f73eae9710117a5f87bbe6"
+RELEASE = "9c64239df7f44dda541a912ecc93aa506b474a13d397cfe4e333339b93d9992c"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", type=Path, help="Patch6 full ZIP or original LookPicker.mod")
-    parser.add_argument("--verify", action="store_true", help="require identical Patch15 binary")
+    parser.add_argument("--verify", action="store_true", help="require identical standalone release binary")
     args = parser.parse_args()
     if not __debug__:
         sys.exit("Use Python without -O to retain layout checks")
@@ -41,8 +42,11 @@ def main():
             shutil.copyfile(HERE / name, work / name)
         for src in HERE.glob("*.inc"):
             shutil.copyfile(src, work / src.name)
+        with (work / "picker.c").open("a") as source:
+            marker = version.PREFIX.decode("ascii") + version.VERSION
+            source.write(f'\n__attribute__((used,section(".lpversion"))) const char lp_version[] = "{marker}";\n')
         built = look_style.restyle(data, smod, work)
-        smod.validate_payload(KEY, built)
+        assert version.identify(built) == version.VERSION
         digest = hashlib.sha256(built).hexdigest()
         if args.verify and digest != RELEASE:
             sys.exit("Output differs from release: " + digest)
