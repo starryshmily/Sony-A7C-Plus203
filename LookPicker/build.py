@@ -1,4 +1,4 @@
-"""Build the Plus203 LookPicker adaptation from the exact public Patch6 base."""
+"""Build the Plus203 LookPickerNext adaptation from the exact public Patch6 base."""
 import argparse
 import hashlib
 import shutil
@@ -14,7 +14,7 @@ import version
 HERE = Path(__file__).resolve().parent
 KEY = "mods/LookPicker.mod"
 BASE = "5d17408ef273dacd4a5352ac8a7e17b1b8974351484b44c2fd21b25308b400bd"
-RELEASE = "9c64239df7f44dda541a912ecc93aa506b474a13d397cfe4e333339b93d9992c"
+RELEASE = "9df37d58fb238eb067dc23024249a7bc442a1ba1b1c8ba758262b3bba668d4c4"
 
 
 def main():
@@ -33,7 +33,7 @@ def main():
         sys.exit("Base mismatch. Expected Plus203 V1.1 26122306-Patch6 LookPicker.mod")
     out = HERE / "out"
     out.mkdir(exist_ok=True)
-    target = out / "LookPicker.mod"
+    target = out / "LookPickerNext.mod"
     if args.base.resolve() == target.resolve():
         sys.exit("Keep the original module outside out/")
     with tempfile.TemporaryDirectory(dir=out) as tmp:

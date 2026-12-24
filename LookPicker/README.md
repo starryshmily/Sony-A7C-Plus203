@@ -1,6 +1,6 @@
-# LookPicker 滤镜适配源码
+# LookPickerNext 滤镜适配源码
 
-**Sony α7C 初代 · FW 2.03 · LookPicker V1.0.0-release**
+**Sony α7C 初代 · FW 2.03 · LookPickerNext V1.0.0-release**
 
 本目录提供 Plus203 对滤镜界面、动画、输入和参数保存的适配源码、构建工具及模拟测试。底层滤镜加载与应用逻辑沿用 [Plus203 Patch6](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122306-Patch6) 的预编译模块。这里没有底层引擎、其他插件或索尼固件的完整源码。
 
@@ -8,9 +8,9 @@
 
 ## 独立版本
 
-[模块更新日志](CHANGELOG.md) · [独立模块发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPicker-V1.0.0-release)
+[模块更新日志](CHANGELOG.md) · [独立模块发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.0-release)
 
-在本目录执行 `python3 version.py /路径/LookPicker.mod`。工具先校验容器，再读取版本。已收录的历史 Patch15 文件按 SHA-256 识别，其他未知文件不会被标成当前版。核验官方文件请比对发布校验值。
+在本目录执行 `python3 version.py /路径/LookPickerNext.mod`。工具先校验容器，再读取版本。已收录的历史 Patch15 文件按 SHA-256 识别，其他未知文件不会被标成当前版。核验官方文件请比对发布校验值。
 
 独立编号按主版本、次版本、修订号递增，分别对应不兼容变更、兼容新增功能和修复。测试版使用 -debug，正式版使用 -release。开发时修改 version.py 中的 VERSION，构建后更新 build.py 中的 RELEASE 校验值并重新验证。发布时同步更新本页、模块日志和下载链接。
 
@@ -18,7 +18,7 @@
 
 1. 从 [Patch6 发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122306-Patch6) 下载完整 SD 包。可直接传入 ZIP，或使用其中的 `SD卡根目录/mods/LookPicker.mod`。
 2. 在本目录运行下方命令。需要 Python 3.9+、POSIX shell、支持 ARMv7 的 Clang、ld.lld、llvm-objcopy 和 llvm-nm。用环境变量 `CLANG` 指定编译器，`LLVM_BIN` 指定 LLVM 工具目录。默认使用 PATH。复现实测使用 Apple Clang 21.0.0 与 LLD 15.0.4。
-3. 输出写到 `out/`，不会写入 SD 卡。首次复现请保留 `--verify`。修改源码后可省略该选项，输入基线仍须匹配。不同工具链可能产生不同二进制。
+3. 输出写到 `out/LookPickerNext.mod`，不会写入 SD 卡。首次复现请保留 `--verify`。修改源码后可省略该选项，输入基线仍须匹配。不同工具链可能产生不同二进制。
 
 ```sh
 python3 build.py /path/to/A7C-Plus203-V1.1-26122306-Patch6-SD-21SFX.zip --verify
@@ -27,7 +27,7 @@ python3 build.py /path/to/A7C-Plus203-V1.1-26122306-Patch6-SD-21SFX.zip --verify
 | 文件 | SHA-256 |
 | --- | --- |
 | Patch6 基线模块 | `5d17408ef273dacd4a5352ac8a7e17b1b8974351484b44c2fd21b25308b400bd` |
-| V1.0.0-release 输出模块 | `9c64239df7f44dda541a912ecc93aa506b474a13d397cfe4e333339b93d9992c` |
+| V1.0.0-release 输出模块 | `9df37d58fb238eb067dc23024249a7bc442a1ba1b1c8ba758262b3bba668d4c4` |
 | 原整合版 Patch15 模块 | `4eaf3421ed38f8995bdafb0f1e4265cf7c3ac13871f73eae9710117a5f87bbe6` |
 
 ## 移植入口

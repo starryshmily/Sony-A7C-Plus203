@@ -6,7 +6,7 @@ from pathlib import Path
 import struct,json
 d=Path(__file__).resolve().parent
 sym={l.split()[2]:int(l.split()[0],16) for l in (d/'out/picker.sym').read_text().splitlines()}
-raw=(d/'out/LookPicker.mod').read_bytes()[108:108+89160]
+raw=(d/'out/LookPickerNext.mod').read_bytes()[108:108+89160]
 assert raw==(d/'out/picker.raw').read_bytes()
 B=0x460000;core=B+20480;s=core+68680;sp=B+0x85000;end=B+0x86000
 u=Uc(UC_ARCH_ARM,UC_MODE_THUMB)
