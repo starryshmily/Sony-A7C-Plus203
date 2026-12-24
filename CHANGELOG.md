@@ -1,3 +1,25 @@
+# 更新日志
+
+## V1.1（26122306-Patch6） · 版本页选中条与致谢
+
+适用于初代 Sony α7C（ILCE-7C）FW 2.03，需已安装兼容 SD-Boot。完整安装包为 `A7C-Plus203-V1.1-26122306-Patch6-SD-21SFX.zip`。
+
+### 相比公开版 Patch2
+
+- **版本页**　调整「设置 → 版本」的选中状态处理。按 MENU 或 OK 从插件详情返回时，保留索尼原生选中条，清除其他行的多余高亮，减少选中位置与 OK 操作不一致的情况。
+- **致谢**　相机版本页新增 Evan、vist。仓库补充原插件、固件适配项目及社区贡献记录。
+- **文档**　新增模块对照表、安装与回退指南、第三方许可资料及故障反馈模板。
+
+### 升级与验证
+
+从原样安装的 26122306 或 Patch2 升级时，先确认视频全开门为普通 OFF，备份原卡后按原路径替换 `mods/MenuA7C2_sfx4.mod` 和 `MANIFEST.sha256`。其余 49 个卡端文件保持一致。已安装相同构建的用户无需再次装卡。
+
+已通过 ARM 模拟与 51 个卡端文件回读。一台初代 α7C 的使用者反馈，Patch6 实机试用中未发现明显问题。该反馈未覆盖所有拍摄模式和设置组合。视频全开门属于实验性功能，请先阅读[使用限制](https://github.com/starryshmily/Sony-A7C-Plus203/blob/V1.1-26122306-Patch6/docs/FEATURES.md#视频全开门)。
+
+### 来源与许可
+
+原插件项目 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin) · [FW 2.03 社区适配](https://github.com/yyffqq261020-yu/sony-a7c-fw203-adapter) · [历史工程 a7c-look](https://github.com/Tenderness-YU/a7c-look) · [第三方声明](https://github.com/starryshmily/Sony-A7C-Plus203/blob/V1.1-26122306-Patch6/THIRD_PARTY_NOTICES.md)
+
 ## V1.1（26122306-Patch2） · 视频全开门状态修复
 
 本次更新沿用 26122306 稳定版菜单，保留 21 个快门音效、滤镜和原有手势。
