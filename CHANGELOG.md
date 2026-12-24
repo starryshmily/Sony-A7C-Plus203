@@ -1,5 +1,35 @@
 # 更新日志
 
+## V1.1（26122406-Patch15-release） · 滤镜面板与动态滚动
+
+在索尼初代 α7C 上，从取景画面左侧滑入或双击 Fn，就能边看画面边挑滤镜。首行左右换包，底栏直接微调，参数按滤镜分别保存。**动态帧率技术**会根据操作节奏自动调整滚动动画的总帧数，单次切换 18 帧、连续浏览 12 帧、快速拨轮 8 帧。慢选看细节，快拨找风格，屏幕刷新率保持不变。
+
+### 下载
+
+| 用途 | 文件 |
+| --- | --- |
+| 完整安装或升级 | [A7C-Plus203-V1.1-26122406-Patch15-release-SD-21SFX.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122406-Patch15-release/A7C-Plus203-V1.1-26122406-Patch15-release-SD-21SFX.zip) |
+| 单独替换滤镜模块 | [LookPicker-V1.1-26122406-Patch15-release-MOD.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122406-Patch15-release/LookPicker-V1.1-26122406-Patch15-release-MOD.zip) |
+| 开发者适配源码和测试 | [LookPicker-V1.1-26122406-Patch15-release-Source.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122406-Patch15-release/LookPicker-V1.1-26122406-Patch15-release-Source.zip) |
+
+完整包适用于已安装兼容 SD-Boot 的初代 ILCE-7C，固件 2.03。含 13 个模块、12 个滤镜资源文件和 21 个快门音效。首次使用请阅读[安装与回退](https://github.com/starryshmily/Sony-A7C-Plus203/blob/V1.1-26122406-Patch15-release/docs/INSTALL.md)。
+
+### 相比上一公开版 26122306-Patch6
+
+- **滤镜面板**　左侧单列显示滤镜，橙色标记当前选择，右上角显示当前效果与强度。首行左右循环切包，第二行可选原片。
+- **微调**　选中滤镜后按右键进入底栏，可调整对比度、高光、阴影、褪色、饱和度和强度。支持触摸加减、长按到上下限、分别保存各滤镜参数。
+- **滚动与响应**　接入索尼原生动画对象及列表位置插值，连续拨动时衔接上一次位移。首尾循环和左右换包保留独立动画。缓存文字，按需创建微调与换包控件，连续浏览期间合并保存操作。
+- **显示与稳定性**　修正测试版部分行缺星号、边框不完整及反向切换位置跳动的问题。原生动画长时间无进展时停止该动画，后续改用时间计时。
+- **机内版本页**　致谢改为「在此，由衷感谢每一位让 A7C 焕发新生的开发者。」仓库保留原有署名名单。
+
+### 升级与验证
+
+先确认视频全开门为普通 OFF，备份整卡。原样安装的 26122306-Patch6 只需按原路径替换 `mods/LookPicker.mod`、`mods/MenuA7C2_sfx4.mod` 和 `MANIFEST.sha256`。单独替换滤镜模块不会更新机内整合包版本号。保留照片和自定义资源，无需格式化。
+
+Patch15 测试版经初代 α7C 实机试用确认。正式包滤镜模块与实测版逐字节一致。通过 ARM 模拟、30 Hz 与 60 Hz 调度测试、450 次随机滚动及文件校验。模拟结果不代表实机帧率。其他整合版需单独核对依赖，源码包包含适配层，构建依赖 Patch6 预编译模块。
+
+原插件项目 https://github.com/waisiwei17/sony-a7c-open-plugin 。感谢所有开发者和社区参与者。请保留原项目署名，遵守[第三方许可说明](https://github.com/starryshmily/Sony-A7C-Plus203/blob/V1.1-26122406-Patch15-release/THIRD_PARTY_NOTICES.md)。
+
 ## V1.1（26122306-Patch6） · 版本页选中条与致谢
 
 适用于初代 Sony α7C（ILCE-7C）FW 2.03，需已安装兼容 SD-Boot。完整安装包为 `A7C-Plus203-V1.1-26122306-Patch6-SD-21SFX.zip`。

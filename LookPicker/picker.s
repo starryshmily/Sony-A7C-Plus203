@@ -1,0 +1,73 @@
+.syntax unified
+.thumb
+.section .original,"ax"
+.global core
+core:
+.incbin "stable.bin",0,0x301a
+mov r0,r3
+pop.w {r4,r5,r6,lr}
+b.w render
+.incbin "stable.bin",0x3024,0x327c-0x3024
+bl opened
+.incbin "stable.bin",12928,360
+bl savebank
+.incbin "stable.bin",13292,344
+bl savebank
+.incbin "stable.bin",13640,1456
+bl swaprecord
+.incbin "stable.bin",15100,674
+bl swaprecord
+.incbin "stable.bin",15778,4622
+bl savebank
+.incbin "stable.bin",20404,916
+mov r0,r3
+mov r1,r6
+bl keys
+b.w timecheck
+.incbin "stable.bin",0x5354,0x5606-0x5354
+timecheck:
+.incbin "stable.bin",0x5606,0x58e6-0x5606
+bl extra_slide
+.incbin "stable.bin",0x58ea,0x5b34-0x58ea
+finish:
+.incbin "stable.bin",0x5b34,0x5e5c-0x5b34
+mov r2,r1
+mov r1,r5
+mov r0,r4
+bl finger
+b.w finish
+.incbin "stable.bin",0x5e6a,0x61f8-0x5e6a
+mov r0,r4
+bl release_touch
+b.w finish
+.incbin "stable.bin",0x6202,0x63dc-0x6202
+bl cleanup
+.incbin "stable.bin",0x63e0,0x7bf0-0x63e0
+.rept 3
+.word 0x02066025
+.endr
+.rept 13
+.word 0x02066026
+.endr
+.word 0x02066025,0x02066025
+.incbin "stable.bin",0x7bf0+72
+
+.text
+.thumb_func
+cleanup:
+push {r4,lr}
+bl disposeextra
+pop.w {r4,lr}
+adds r5,#0x38
+movs r6,#0x15
+bx lr
+
+.balign 4
+.global native_pos
+.hidden native_pos
+native_pos:
+.word 0x05e23c99
+.global sony
+.hidden sony
+sony:
+.word 0x05e34e0d,0x05e350f7,0x05e34dc5,0x05e34d3f,0x05e350af,0x05e34a11
