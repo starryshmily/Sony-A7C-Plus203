@@ -1,5 +1,27 @@
 # 更新日志
 
+## V1.1（26122406-Patch16-release） · 滤镜转盘与滚动修复
+
+[下载 Plus203 完整 SD 卡安装包](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122406-Patch16-release/A7C-Plus203-V1.1-26122406-Patch16-release-SD-21SFX.zip)。已经包含 LookPickerNext V1.0.3，无需另装独立 MOD。
+
+适用于已安装兼容 SD-Boot 的初代 Sony α7C（ILCE-7C），固件 2.03。包含 13 个插件模块、12 个滤镜资源文件和 21 个快门音效。
+
+### 相比 Patch15
+
+- 修复机背圆形转盘无响应的问题。顺时针向下浏览滤镜，逆时针向上浏览。按右键进入微调，用转盘调整当前参数，强度每格变化 10 个百分点。
+- 修复列表两端提前留白、整行突然出现的问题。图标沿固定边界逐步进入和移出，文字、边框和星号同步移动。保留 18／12／8 帧动态滚动。
+- 更新机内「设置 → 版本 → 插件」构建号。其余模块、音效、滤镜资源与 SD 引导文件保持不变。
+
+### 安装与回退
+
+确认视频全开门关闭，先备份整卡。原样安装的 Patch15 只需更新 `mods/LookPicker.mod`、`mods/MenuA7C2_sfx4.mod` 和 `MANIFEST.sha256`。整合包沿用 LookPicker.mod 文件名，内容与独立版 LookPickerNext.mod 相同。若已安装独立版，请先把它移出 mods，避免重复加载。回退时恢复原备份。
+
+[安装说明](https://github.com/starryshmily/Sony-A7C-Plus203/blob/V1.1-26122406-Patch16-release/docs/INSTALL.md) · [使用指南](https://github.com/starryshmily/Sony-A7C-Plus203/blob/V1.1-26122406-Patch16-release/docs/FEATURES.md) · [Next 独立模块与源码](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.3-release)
+
+转盘与裁剪效果经初代 α7C 实机测试。正式整包已通过模拟回归与文件校验，尚未整包上机复测。首次冷启动后若美肤效果或插件入口缺失，请打开 MENU、关闭 MENU，再打开一次。
+
+原插件项目 https://github.com/waisiwei17/sony-a7c-open-plugin 。请保留署名，遵守[第三方许可说明](https://github.com/starryshmily/Sony-A7C-Plus203/blob/V1.1-26122406-Patch16-release/THIRD_PARTY_NOTICES.md)。
+
 ## V1.1（26122406-Patch15-release） · 滤镜面板与动态滚动
 
 在索尼初代 α7C 上，从取景画面左侧滑入或双击 Fn，就能边看画面边挑滤镜。首行左右换包，底栏直接微调，参数按滤镜分别保存。**动态帧率技术**会根据操作节奏自动调整滚动动画的总帧数，单次切换 18 帧、连续浏览 12 帧、快速拨轮 8 帧。慢选看细节，快拨找风格，屏幕刷新率保持不变。

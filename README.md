@@ -11,7 +11,7 @@
 | 机身 | Sony α7C 初代，型号 `ILCE-7C` |
 | 原厂固件 | **Ver. 2.03**，可在「设置 → 版本 → 机身」查看 |
 | 安装前提 | 机身已安装兼容的 SD-Boot，使用可正常启动的 FAT32 卡 |
-| 公开版本 | [V1.1（26122406-Patch15-release）](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122406-Patch15-release) · [ZIP 校验值](SHA256SUMS) · [卡端文件清单](MANIFEST.sha256) |
+| 公开版本 | [V1.1（26122406-Patch16-release）](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122406-Patch16-release) · [ZIP 校验值](SHA256SUMS) · [卡端文件清单](MANIFEST.sha256) |
 
 > [!IMPORTANT]
 > 本仓库提供卡端整合包、使用文档和校验清单。压缩包不含机身引导安装程序。未安装 SD-Boot 或无法确认兼容性时，请先不要复制文件。
@@ -20,17 +20,17 @@
 
 ## 本版更新
 
-**V1.1（26122406-Patch15-release）**　在索尼初代 α7C 上，从取景画面左侧滑入或双击 Fn，就能边看画面边挑滤镜。首行左右换包，底栏直接微调，参数按滤镜分别保存。**动态帧率技术**会根据操作节奏自动调整滚动动画的总帧数，单次切换 18 帧、连续浏览 12 帧、快速拨轮 8 帧。慢选看细节，快拨找风格，屏幕刷新率保持不变。
+**V1.1（26122406-Patch16-release）**　在索尼初代 α7C 上，从取景画面左侧滑入或双击 Fn，就能边看画面边挑滤镜。首行左右换包，底栏直接微调，参数按滤镜分别保存。**动态帧率技术**会根据操作节奏自动调整滚动动画的总帧数，单次切换 18 帧、连续浏览 12 帧、快速拨轮 8 帧。慢选看细节，快拨找风格，屏幕刷新率保持不变。
 
 | 用途 | 发布附件 |
 | --- | --- |
-| 完整安装或升级 | [A7C-Plus203-V1.1-26122406-Patch15-release-SD-21SFX.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122406-Patch15-release/A7C-Plus203-V1.1-26122406-Patch15-release-SD-21SFX.zip) |
-| 单独替换滤镜模块 | [LookPickerNext-V1.0.3-release-MOD.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.3-release/LookPickerNext-V1.0.3-release-MOD.zip) |
-| 开发者适配源码和测试 | [LookPickerNext-V1.0.3-release-Source.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.3-release/LookPickerNext-V1.0.3-release-Source.zip) |
+| 完整安装或升级 | [A7C-Plus203-V1.1-26122406-Patch16-release-SD-21SFX.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122406-Patch16-release/A7C-Plus203-V1.1-26122406-Patch16-release-SD-21SFX.zip) |
+| 仅更新滤镜 | [LookPickerNext.mod](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.3-release/LookPickerNext.mod) |
+| 开发者适配 | [LookPickerNext V1.0.3 源码 ZIP](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.3-release/LookPickerNext-V1.0.3-release-Source.zip) |
 
-**独立滤镜模块 [LookPickerNext V1.0.3-release](LookPicker/CHANGELOG.md)** 修复列表上下边缘整行突然出现或消失的问题，支持机背转盘选择滤镜和微调。安装前请将旧版 `LookPicker.mod` 备份并移出 mods，避免与 `LookPickerNext.mod` 同时加载。独立版本可从 MOD 文件读取。[查看方法](LookPicker/README.md#独立版本)
+**完整包已包含 Next V1.0.3**，支持机背转盘和列表边缘裁剪。整合包使用 `LookPicker.mod`，单独下载的文件名为 `LookPickerNext.mod`。两者内容相同，卡上只保留一个。
 
-[Next 完整工程、单个 MOD 与校验值](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.3-release) · [滤镜使用指南](docs/FEATURES.md#滤镜与微调) · [开发者构建说明](LookPicker/README.md) · [验证范围](docs/FEATURES.md#验证范围)
+[Next 更新日志](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.3-release) · [滤镜使用指南](docs/FEATURES.md#滤镜与微调) · [开发者构建说明](LookPicker/README.md) · [验证范围](docs/FEATURES.md#验证范围)
 
 ## 功能概览
 
@@ -52,7 +52,7 @@
 ## 快速开始
 
 1. 确认机型、固件和引导状态，备份整卡。若之前使用过视频全开门，请先确认已正常关闭。
-2. 下载 [Patch15 完整 ZIP](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122406-Patch15-release/A7C-Plus203-V1.1-26122406-Patch15-release-SD-21SFX.zip)，按[安装指南](docs/INSTALL.md)选择升级或完整部署。GitHub 自动生成的 `Source code` 压缩包不含卡端安装文件。
+2. 下载 [Patch16 完整 ZIP](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122406-Patch16-release/A7C-Plus203-V1.1-26122406-Patch16-release-SD-21SFX.zip)，按[安装指南](docs/INSTALL.md)选择升级或完整部署。GitHub 自动生成的 `Source code` 压缩包不含卡端安装文件。
 3. 安全弹出后关机装卡。开机确认拍摄参数与按键正常，在「设置 → 版本 → 插件」核对构建号。
 
 > [!WARNING]

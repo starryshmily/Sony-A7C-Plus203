@@ -12,17 +12,10 @@
 
 ### 下载与安装
 
-适用于 Sony α7C 初代 ILCE-7C、FW 2.03，依赖兼容的 Plus203 SD-Boot、滤镜服务和资源。单独升级 Next 不会改变机内整合包版本号。
+- [LookPickerNext.mod](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.3-release/LookPickerNext.mod) 供已安装兼容 Plus203 SD-Boot、滤镜服务和资源的初代 α7C FW 2.03 用户使用。Patch16 已包含此模块，无需另装。
+- [源码 ZIP](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.3-release/LookPickerNext-V1.0.3-release-Source.zip) 供开发者适配。参考交互逻辑只需阅读源码，重建同一模块需要包内的构建脚本、Patch6 基线以及本机编译工具。请勿把源码包复制到 SD 卡。
 
-| 附件 | 用途 |
-| --- | --- |
-| MOD.zip | 推荐安装包，含模块、校验清单和版本查询工具 |
-| LookPickerNext.mod | 单个模块，安装包内已包含 |
-| Source.zip | 全部 Next 适配源码、构建工具和测试，需自备 Patch6 基线 |
-| Project.zip | 完整适配工程，附 Patch6 预编译基线，有工具链即可离线构建 |
-| SHA256SUMS | 下载文件校验值 |
-
-确认视频全开门关闭，备份旧模块并移出卡上 mods 目录，再复制 `mods/LookPickerNext.mod`。**不要同时保留 LookPicker.mod 和 LookPickerNext.mod。** 已使用 Next 的用户可在备份后替换同名文件。回退时先移出新版，再恢复备份。工程包里的 baseline/Patch6.mod 仅用于构建，请勿装卡。
+确认视频全开门关闭，备份原模块并移出 mods，再放入 LookPickerNext.mod。两个滤镜模块不可共存。回退时先移出新版，再恢复原文件。
 
 ### 验证范围
 

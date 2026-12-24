@@ -24,7 +24,7 @@
 
 ## 复现构建
 
-下载 Project.zip 后，可从解压根目录运行 `python3 LookPicker/build.py baseline/Patch6.mod --verify`。编译工具要求见下文。仅下载 Source.zip 或使用 Git 仓库时，按以下步骤准备基线。
+下载独立发布页的 Source.zip 后，可从解压根目录运行 `python3 LookPicker/build.py baseline/Patch6.mod --verify`。编译工具要求见下文。仅使用 Git 仓库时，按以下步骤准备基线。
 
 1. 从 [Patch6 发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122306-Patch6) 下载完整 SD 包。可直接传入 ZIP，或使用其中的 `SD卡根目录/mods/LookPicker.mod`。
 2. 在本目录运行下方命令。需要 Python 3.9+、POSIX shell、支持 ARMv7 的 Clang、ld.lld、llvm-objcopy 和 llvm-nm。用环境变量 `CLANG` 指定编译器，`LLVM_BIN` 指定 LLVM 工具目录。默认使用 PATH。复现实测使用 Apple Clang 21.0.0 与 LLD 15.0.4。
