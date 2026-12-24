@@ -28,7 +28,7 @@ static int used(int i){
  if(i<32)return i<5||(i>=12&&i<=15)||i==19||i==22||i==23;
  if(i>=FIRST)return (i-FIRST)/2!=2;
  int b=i-32;
- return (b<63&&b!=33)||(b>=103&&b<=129)||(b>=193&&b<=266)||b>=269;
+ return (b<63&&b!=33)||(b>=103&&b<=130)||(b>=193&&b<=266)||b>=269;
 }
 static int slot(int i){
  switch(i){
@@ -56,10 +56,24 @@ static int family(int i){
  if(childrow(b)>=5||b==19||b==39||b==57||b==265||b==266)return BANK_UI;
  return BASE_UI;
 }
+typedef void (*ClipOp)(void*,W);
+extern __attribute__((visibility("hidden"))) ClipOp const clip_parent[];
+static int in_list(int i){
+ if(i<32)return i<5||i==22||i==23;
+ if(i>=FIRST)return i>=FIRST+6&&i<FIRST+18;
+ int b=i-32;
+ return (b>=22&&b<=50&&(b-22)%6<5)||(b>=103&&b<=107)||
+   (b>=193&&b<=212)||(b>=221&&b<=250)||b==263||b==264||(b>=273&&b<=277);
+}
 static void initextra(State s){
  int add=(BASE_UI|(MODE==1?FINE_UI:0)|(D->slide?BANK_UI:0))&~READY;
  if(!add)return;
- if(!READY)I(0xac08)=0;
+ if(!READY){
+  I(0xac08)=0;
+  box(s,0,0,CLIP_TOP,640,CLIP_BOTTOM-CLIP_TOP,clear,clear);
+  clip_parent[1](P(0),0);
+  for(int k=2;k<=17;k++)clip_parent[0](P(k),(W)P(0));
+ }
  for(int n=0;n<LIMIT;n++){
   int i=order(n),islabel=i<32||i>=FIRST;
   if(!used(i)||!(family(i)&add)){if(READY)continue;s[0x3f000+i]=1;POINT(i)[1]=-160;continue;}
@@ -81,6 +95,7 @@ static void initextra(State s){
    if(!*(volatile W*)((U*)p+0x1f4)){s[0x3f000+i]=1;continue;}
   }
   API(0x6e48)(p,(W)(s+0x148));
+  if(in_list(i))clip_parent[0](p,(W)P(0));
   POINT(i)[0]=0;POINT(i)[1]=-160;
   float off[2]={0,-160};API(0x608)(p,(W)off);
  }

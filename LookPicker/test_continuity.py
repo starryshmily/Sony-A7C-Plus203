@@ -28,7 +28,7 @@ keys(1);keys(dt=115);v=offset();assert v==46,v
 keys(dt=0);assert offset()==v
 keys(dt=17);assert 0<offset()<v
 keys(dt=368);assert at(7)==190 and not offset()
-assert ns['scheduler']['frames'] and not ns['parents']
+assert ns['scheduler']['frames'] and len(ns['parents'])==122 and set(ns['parents'].values())=={s+0x1638}
 print('PASS continuity, reversal, two-detent wheel, stalled and duplicate clock',seq)
 action('close')
 action('open')
@@ -44,7 +44,11 @@ for _ in range(450):
    panel=s+0x1638+512*(13+j)
    y=pos[panel][1]
    if y<0:continue
-   num=k+(y-190-offset())/70
+   num=k+round((y-190-offset())/70)
+   expected=190+(num-k)*70+offset()
+   expected+=(max(0,expected-330)//5-max(0,50-expected)//5)
+   assert expected==y,(k,y,expected,num,offset())
+   num=float(num)
    assert 0<=num<=18 and num.is_integer(),(k,j,y,offset(),num)
    num=int(num)
    assert at(num)==y

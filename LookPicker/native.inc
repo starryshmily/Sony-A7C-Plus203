@@ -91,7 +91,7 @@ static void movebank(State s,int x,int old){
  if(D->bankX[old]==key)return;
  D->bankX[old]=key;
  for(int i=0;i<3;i++){
-  int y=190+i*ROW_STEP,w=75;
+  int y=190+i*ROW_STEP-(old?0:CLIP_TOP),w=75;
   int a=18+x;
   if(a>=113||a+w<=0)y=-160;
   int n=i==2?16:3;

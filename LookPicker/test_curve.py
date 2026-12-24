@@ -22,7 +22,7 @@ print('native list positions',points)
 assert ns['scheduler']['frames']==18
 assert not ns['scheduler']['active'] and not get(0x47c04)
 assert not ticks
-assert not ns['parents'] and get(0x28)==1
+assert len(ns['parents'])==122 and set(ns['parents'].values())=={s+0x1638} and get(0x28)==1
 j=4
 def bar(i):return s+0x14000+512*i
 assert ns['labels'][ns['fg'](4+j)]=='FL2'

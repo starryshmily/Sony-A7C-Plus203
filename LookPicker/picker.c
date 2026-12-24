@@ -1,4 +1,4 @@
-// Plus203 Patch15 display layer. All calls are on the existing picker UI thread.
+// Patch6 display layer. All calls are on the existing picker UI thread.
 #include <stdint.h>
 typedef unsigned char U;
 typedef unsigned int W;
@@ -57,9 +57,9 @@ static void box(State s,int i,int x,int y,int w,int h,const U*fill,const U*borde
 enum { ROW_STEP=70, ROW_CENTER=206 };
 static int cursor(State s){return D->first?-1:SEL;}
 // Keep the five slots centered on the visible window during a repeated step.
-static int lead(State s){
- if(D->first||mag(D->dist)>ROW_STEP)return 0;
- return D->offset>98?-1:D->offset< -98?1:0;
+__attribute__((noinline)) static int lead(State s){
+ if(mag(D->dist)>ROW_STEP)return 0;
+ return (175-D->offset)/70-2;
 }
 static int item(State s,int j){
  if(mag(D->dist)>ROW_STEP)return j<3?TOTAL-2+j:j-3;
@@ -78,7 +78,13 @@ static int yslot(State s,int j){
  }
  return y+ROW_STEP*(j<0?-1-cursor(s):j-2+lead(s));
 }
-static int screeny(int y){return y<22||y>356?-160:y;}
+enum { CLIP_TOP=43, CLIP_BOTTOM=363 };
+static int screeny(int y){
+ // Move the last few pixels beyond the viewport before recycling.
+ if(y<50)y-=(50-y)/5;
+ if(y>330)y+=(y-330)/5;
+ return y<10||y>=370?-160:y-CLIP_TOP;
+}
 static const char *packname(State s,int n){
  return n>0&&n<=COUNT&&n<=12?(char*)(s+0x2e4+(n-1)*60):"内置";
 }
@@ -199,7 +205,7 @@ void render(State s){
  char *d;
  const char*title=displaypack(s,D->first?D->pack:PACK);
  if(layout){
- box(s,0,113,0,1,420,black,clear);
+ bar(s,130,113,0,1,420,black,clear);
 
  }
  if(list){

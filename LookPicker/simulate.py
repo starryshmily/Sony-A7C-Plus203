@@ -9,7 +9,11 @@ def session():
   if name=="open":run(B+sym["opened"])
   elif name=="close":
    run(ns["core"]+0x63dc,stop=ns["core"]+0x63e0)
-   assert not ns["parents"] and not ns["get"](0xac00)
+   # Base panels are destroyed separately, after the extension's cleanup.
+   assert not ns['get'](0xac00)
+   for i in range(17,1,-1):
+    assert ns['parents'].pop(ns['s']+0x1638+512*i)==ns['s']+0x1638
+   assert not ns['parents']
   else:raise AssertionError
  return action,keys,ns
 

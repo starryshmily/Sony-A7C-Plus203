@@ -21,7 +21,7 @@ def restyle(b,smod,d):
  for i in (44,56,60,100):move(h,i)
  for i in range(40,len(tail)-4,4):move(tail,i)
  # GEN_Balloon::calcAnimePos in FW 2.03, relocated with the other libObj imports.
- markers=[0x5e23c99,0x5e34e0d,0x5e350f7,0x5e34dc5,0x5e34d3f,0x5e350af,0x5e34a11]
+ markers=[0x5e23c99,0x5e34e0d,0x5e350f7,0x5e34dc5,0x5e34d3f,0x5e350af,0x5e34a11,0x6313a77,0x6313eff]
  offsets=[]
  assert len(info['rlc']['libraries'])==1 and 'libObj' in info['rlc']['libraries'][0]['name']
  for v in markers:

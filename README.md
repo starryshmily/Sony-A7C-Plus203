@@ -25,12 +25,12 @@
 | 用途 | 发布附件 |
 | --- | --- |
 | 完整安装或升级 | [A7C-Plus203-V1.1-26122406-Patch15-release-SD-21SFX.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122406-Patch15-release/A7C-Plus203-V1.1-26122406-Patch15-release-SD-21SFX.zip) |
-| 单独替换滤镜模块 | [LookPickerNext-V1.0.1-release-MOD.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.1-release/LookPickerNext-V1.0.1-release-MOD.zip) |
-| 开发者适配源码和测试 | [LookPickerNext-V1.0.1-release-Source.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.1-release/LookPickerNext-V1.0.1-release-Source.zip) |
+| 单独替换滤镜模块 | [LookPickerNext-V1.0.3-release-MOD.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.3-release/LookPickerNext-V1.0.3-release-MOD.zip) |
+| 开发者适配源码和测试 | [LookPickerNext-V1.0.3-release-Source.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/LookPickerNext-V1.0.3-release/LookPickerNext-V1.0.3-release-Source.zip) |
 
-**独立滤镜模块 [LookPickerNext V1.0.1-release](LookPicker/CHANGELOG.md)** 修复机背控制转盘无法选择滤镜及调整参数的问题。安装前请将旧版 `LookPicker.mod` 备份并移出 mods，避免与 `LookPickerNext.mod` 同时加载。独立版本可从 MOD 文件读取。[查看方法](LookPicker/README.md#独立版本)
+**独立滤镜模块 [LookPickerNext V1.0.3-release](LookPicker/CHANGELOG.md)** 修复列表上下边缘整行突然出现或消失的问题，支持机背转盘选择滤镜和微调。安装前请将旧版 `LookPicker.mod` 备份并移出 mods，避免与 `LookPickerNext.mod` 同时加载。独立版本可从 MOD 文件读取。[查看方法](LookPicker/README.md#独立版本)
 
-[Next 完整工程、单个 MOD 与校验值](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.1-release) · [滤镜使用指南](docs/FEATURES.md#滤镜与微调) · [开发者构建说明](LookPicker/README.md) · [验证范围](docs/FEATURES.md#验证范围)
+[Next 完整工程、单个 MOD 与校验值](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.3-release) · [滤镜使用指南](docs/FEATURES.md#滤镜与微调) · [开发者构建说明](LookPicker/README.md) · [验证范围](docs/FEATURES.md#验证范围)
 
 ## 功能概览
 

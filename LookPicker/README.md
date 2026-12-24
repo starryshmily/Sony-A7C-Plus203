@@ -1,6 +1,6 @@
 # LookPickerNext 滤镜适配源码
 
-**Sony α7C 初代 · FW 2.03 · LookPickerNext V1.0.1-release**
+**Sony α7C 初代 · FW 2.03 · LookPickerNext V1.0.3-release**
 
 本目录提供 Plus203 对滤镜界面、动画、输入和参数保存的适配源码、构建工具及模拟测试。底层滤镜加载与应用逻辑沿用 [Plus203 Patch6](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122306-Patch6) 的预编译模块。这里没有底层引擎、其他插件或索尼固件的完整源码。
 
@@ -8,11 +8,15 @@
 
 ## 独立版本
 
-[模块更新日志](CHANGELOG.md) · [独立模块发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.1-release)
+[模块更新日志](CHANGELOG.md) · [独立模块发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.3-release)
 
 在本目录执行 `python3 version.py /路径/LookPickerNext.mod`。工具先校验容器，再读取版本。已收录的历史 Patch15 文件按 SHA-256 识别，其他未知文件不会被标成当前版。核验官方文件请比对发布校验值。
 
 独立编号按主版本、次版本、修订号递增，分别对应不兼容变更、兼容新增功能和修复。测试版使用 -debug，正式版使用 -release。开发时修改 version.py 中的 VERSION，构建后更新 build.py 中的 RELEASE 校验值并重新验证。发布时同步更新本页、模块日志和下载链接。
+
+## 列表裁剪
+
+列表行共享纵向裁剪窗口，范围为屏幕坐标 43 至 363（不含下界 363）。图标移出窗口后复用控件。test_window.py 检查两个滚动方向的可见高度和父子关系。模拟器验证几何与时序，显示效果以实机为准。
 
 ## 机背转盘
 
@@ -33,7 +37,7 @@ python3 build.py /path/to/A7C-Plus203-V1.1-26122306-Patch6-SD-21SFX.zip --verify
 | 文件 | SHA-256 |
 | --- | --- |
 | Patch6 基线模块 | `5d17408ef273dacd4a5352ac8a7e17b1b8974351484b44c2fd21b25308b400bd` |
-| V1.0.1-release 输出模块 | `3b4669eba01f6f91d6af91a358c6ce5009e66c84ddd907b372750117e37ebd55` |
+| V1.0.3-release 输出模块 | `3f50970ecb4be056c6712bd453cd15cbc7d9adf73831369d4915e41f488b49b3` |
 | 原整合版 Patch15 模块 | `4eaf3421ed38f8995bdafb0f1e4265cf7c3ac13871f73eae9710117a5f87bbe6` |
 
 ## 移植入口

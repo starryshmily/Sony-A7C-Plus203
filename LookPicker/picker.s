@@ -96,3 +96,10 @@ done:
 b.w resume_event
 .ltorg
 .section .rodata
+@ Preserve the tested offsets of the aligned clip functions.
+.space 36
+.balign 4
+.global clip_parent
+.hidden clip_parent
+clip_parent:
+.word 0x6313a77,0x6313eff
