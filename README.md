@@ -13,6 +13,8 @@
 | 安装前提 | 机身已安装兼容的 SD-Boot，使用可正常启动的 FAT32 卡 |
 | 公开版本 | [V1.1（26122408-Patch26-release）](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch26-release) · [ZIP 校验值](SHA256SUMS) · [卡端文件清单](MANIFEST.sha256) |
 
+[钩子检查报告](HOOKS.md) 记录各模块声明的写入区间及相对上一公开版的变化。
+
 > [!WARNING]
 > **软格式化会永久删除匹配的 JPEG、RAW、视频及裁切副本。** 请先备份整卡。第一次确认只扫描，第二次确认立即删除。升级插件无需执行软格式化。
 
