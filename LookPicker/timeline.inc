@@ -64,7 +64,7 @@ static W progress(State s,W now,W duration){
   // End native playback before using elapsed time on subsequent moves.
   endmotion(s);LIVE=2;return duration;
  }
- if(n==11)return (f*185+5)/11;
+ if(duration==288)return f*16;
  if(n==26)return (f*434+13)/26;
  // Ordinary rows read the pixel position from the native clock directly.
  return 0;

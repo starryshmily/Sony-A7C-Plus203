@@ -13,16 +13,6 @@ static void *widget(State s,int i){
  return i<32?FX(i):i<FIRST?BAR(i-32):HALO(i-FIRST);
 }
 static int valid(State s,int i){return !s[0x3f000+i];}
-static int childrow(int b){
- if(b>=103&&b<110)return b-103;
- if(b>=193&&b<221)return (b-193)/4;
- if(b>=221&&b<263)return (b-221)/6;
- if(b>=273&&b<280)return b-273;
- if(b>=22&&b<=62&&(b-22)%6<5)return (b-22)/6;
- if(b==20||b==45)return 5;
- if(b==21||b==51)return 6;
- return -1;
-}
 // Sparse IDs preserve the original drawing order without constructing retired widgets.
 static int used(int i){
  if(i<32)return i<5||(i>=12&&i<=15)||i==19||i==22||i==23;
@@ -53,7 +43,7 @@ static int family(int i){
  }
  int b=i-32;
  if(b<=18||b==27||(b>=269&&b<=272))return FINE_UI;
- if(childrow(b)>=5||b==19||b==39||b==57||b==265||b==266)return BANK_UI;
+ if((b>=19&&b<=21)||b==39||(b>=45&&b<=62&&(b==45||b>50))||(b>=108&&b<=109)||(b>=213&&b<=220)||(b>=251&&b<=262)||b==265||b==266||b>=278)return BANK_UI;
  return BASE_UI;
 }
 typedef void (*ClipOp)(void*,W);
@@ -66,10 +56,10 @@ static int in_list(int i){
    (b>=193&&b<=212)||(b>=221&&b<=250)||b==263||b==264||(b>=273&&b<=277);
 }
 static void initextra(State s){
- int add=(BASE_UI|(MODE==1?FINE_UI:0)|(D->slide?BANK_UI:0))&~READY;
+ int add=(BASE_UI|(MODE==1?FINE_UI:0))&~READY;
  if(!add)return;
  if(!READY){
-  I(0xac08)=0;
+
   box(s,0,0,CLIP_TOP,640,CLIP_BOTTOM-CLIP_TOP,clear,clear);
   clip_parent[1](P(0),0);
   for(int k=2;k<=17;k++)clip_parent[0](P(k),(W)P(0));

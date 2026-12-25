@@ -53,15 +53,15 @@ static const char*displaypack(State s,int n){
 }
 static const char*sample(State s,int n){
  int i=indexof(s,n);
- return i<0?packname(s,n):packs[i][2];
+ return i<0?packname(s,n):packs[i][1];
 }
 #include "style.inc"
 static void artpart(State s,int j,int i,int y,const U*c){
  const signed char *r=art[i];
  int x=18+r[0];
  if(i>=3)bar(s,193+j*4+i-3,x-1,y+r[1]-1,r[2]+2,r[3]+2,dark,clear);
- if(j<5&&i<2)box(s,(i?13:3)+j,x,y+r[1],r[2],r[3],c,clear);
- else bar(s,i==0?15+j:i==1?(j==5?45:51):22+j*6+i-2,x,y+r[1],r[2],r[3],c,clear);
+ if(i<2)box(s,(i?13:3)+j,x,y+r[1],r[2],r[3],c,clear);
+ else bar(s,22+j*6+i-2,x,y+r[1],r[2],r[3],c,clear);
 }
 static void badge(State s,int j,int y,const U*c,int left){
  rails(s,j,y,left);
@@ -70,70 +70,59 @@ static void badge(State s,int j,int y,const U*c,int left){
 static void badgepos(State s,int j,int dx,int y){
  railpos(s,j,dx,y);
  int id=32+103+j;
- if(j<5&&!dx)POINT(id)[1]=y+4;
+ if(!dx)POINT(id)[1]=y+4;
  moveto(BAR(103+j),POINT(id)[0]+(I(0x9c)?-dx:dx),y+4);
  for(int i=0;i<7;i++){
   const signed char *r=art[i];
   int x=18+r[0]+dx;
-  void *p=j<5&&i<2?P((i?13:3)+j):BAR(i==0?15+j:i==1?(j==5?45:51):22+j*6+i-2);
+  void *p=i<2?P((i?13:3)+j):BAR(22+j*6+i-2);
   int xx=I(0x9c)?640-x-r[2]:x;
   moveto(p,xx,y+r[1]);
   if(i>=3)moveto(BAR(193+j*4+i-3),xx-1,y+r[1]-1);
-  if(j<5&&!dx&&i>=2){
+  if(!dx&&i>=2){
    POINT(32+22+j*6+i-2)[1]=y+r[1];
    if(i>=3)POINT(32+193+j*4+i-3)[1]=y+r[1]-1;
   }
  }
 }
+// While the cursor is on the bank row, slots 0..2 are above the
+// viewport. Borrow those slots for the outgoing column; never allocate
+// or attach a widget while handling left/right.
 static void movebank(State s,int x,int old){
- // One transition to hidden, no further work until the column re-enters.
- int key=(18+x>=113||18+x+75<=0)?998:x;
+ int a=18+x,hidden=a>=113||a+80<=0;
+ int key=hidden?998:x;
  if(D->bankX[old]==key)return;
  D->bankX[old]=key;
+ if(I(0x9c))a=640-75-a;
  for(int i=0;i<3;i++){
-  int y=190+i*ROW_STEP-(old?0:CLIP_TOP),w=75;
-  int a=18+x;
-  if(a>=113||a+w<=0)y=-160;
-  int n=i==2?16:3;
-  if(I(0x9c))a=640-w-a;
+  int y=hidden?-160:190+i*ROW_STEP-CLIP_TOP;
+  int j=old?(i?i-1:2):i+2;
   if(!i){
-   moveto(old?BAR(19):P(2),a,y);
-   moveto(BAR(old?265:263),a-1,y-1);
-   moveto(BAR(old?266:264),a+3,y+3);
+   moveto(old?P(10):P(2),a,y);
+   moveto(BAR(old?105:263),a-1,y-1);
+   moveto(BAR(old?275:264),a+3,y+3);
+  }else{
+   badgepos(s,j,x,y);
+   int b=I(0x9c)?a+75-(i==2?16:3):a;
+   moveto(P(8+j),b,y);
+   if(i==2&&valid(s,j))moveto(FX(j),b,y);
   }
-  else {
-   badgepos(s,old?4+i:2+i,x,y);
-   int b=I(0x9c)?a+w-n:a;
-   moveto(old?BAR(i==2?57:39):P(10+i),b,y);
-   if(i==2)moveto(FX(old?19:4),b,y);
-  }
-  if(!old||i)moveoutline(s,old?23+i:i?6+i:3,a+(i==2&&!I(0x9c)?16:0),y,0);
-  if(old&&!i)moveto(FX(15),a,y);
+  moveoutline(s,!old&&!i?3:4+j,a+(i==2&&!I(0x9c)?16:0),y,0);
  }
+}
+static void bankframe(State s,int f){
+ static const U path[]={0,1,4,9,15,22,30,39,48,58,68,77,86,94,101,107,112,115,116};
+ int x=path[f]*D->slide;
+ movebank(s,-x,1);
+ movebank(s,116*D->slide-x,0);
 }
 static void slidebank(State s){
- if(!D->slide)return;
- W t=progress(s,NOW,185);
- if(t>=185){endmotion(s);D->slide=0;draw();return;}
- int remain=185-t;
- int x=(remain*remain*116+17112)/34225;
- movebank(s,(x-116)*D->slide,1);
- movebank(s,x*D->slide,0);
-}
-static void outbank(State s){
-
- if(!D->slide&&!I(0xac08))return;
- I(0xac08)=D->slide;
- bar(s,57,18,-160,16,32,white,clear);
- bar(s,39,18,-160,3,32,white,clear);
- indexlabel(s,19,1,16,-160);
- for(int i=0;i<3;i++){
-  int w=75,y=-160;
-  if(!i){rim(s,265,18,y,w,32,3);bar(s,19,18,y,w,32,wash,orange);style(BAR(19),wash,orange,3.0f);}
-  else {badge(s,i+4,y,white,i==2?16:3);badgefill(s,i+4,i==2?16:0,y);}
-  char tmp[48];const char *v=i==1?"原片":sample(s,D->old);
-  if(!i){str(tmp,displaypack(s,D->old),5);v=tmp;}
-  else if(i==2){str(tmp,v,4);v=tmp;}
-  graphic(s,15+i,18+(i==2?16:0),y,i==2?59:w,32,0,v,i?white:orange);
- }
+ // Bound skipped poses even if the first UI poll misses native ticks.
+ int f=progress(s,NOW,288)/16;
+ int last=I(0xac08);
+ if(f<=last)return;
+ if(f>last+3)f=last+3;
+ I(0xac08)=f;
+ if(f==18){endmotion(s);D->slide=0;draw();return;}
+ bankframe(s,f);
 }

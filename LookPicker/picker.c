@@ -17,7 +17,7 @@ typedef volatile U *State;
 #define TXT(i) ((char*)(s+0xa4f8+48*(i)))
 #define P(i) ((void*)(s+0x1638+512*(i)))
 #define L(i) ((void*)(s+0x4c38+1024*(i)))
-typedef struct {int first,pack,waiting,scanned,err,offset,dist,lit,hit,x,y,cancel,previous,held;W lastInput;int rc,dirty,saveerr,slide,old;W stepFrames,pressed;int pressedAxis;
+typedef struct {int first,pack,waiting,resumeStep,err,offset,dist,lit,hit,x,y,cancel,previous,held;W lastInput;int rc,dirty,saveerr,slide,old;W stepFrames,pressed;int pressedAxis;
  int painted,mirror,edit,axis,values[6],selected,firstCached,bank,total,custom,scrolling,waitingCached,off,sliding,packCount,lastDir,browsing,pendingSave;W saveAt;int rowKind[5],rowItem[5],bankX[2];short startPx; } UI;
 _Static_assert(sizeof(UI)<=0x100,"UI exceeds space before bank cache");
 #define D ((volatile UI*)(s+0xaa00))
@@ -189,7 +189,27 @@ static int row(State s,int j,int k,int y,int reuse){
 
  return 0;
 }
+static void outbank(State s){
+ // Rebuild borrowed geometry on the next ordinary list render.
+ for(int j=0;j<3;j++)D->rowKind[j]=-1;
+ bar(s,105,17,-160,77,34,clear,dark);
+ bar(s,275,21,-160,69,26,clear,dark);
+ box(s,10,18,-160,75,32,wash,orange);
+ style(P(10),wash,orange,3.0f);
+ str(TXT(6),displaypack(s,D->old),5);
+ text(s,6,18,-160,75,TXT(6),orange);
+ for(int j=0;j<2;j++){
+  int n=j?16:3;
+  badge(s,j,-160,white,n);badgefill(s,j,n,-160);
+  box(s,8+j,18,-160,n,32,white,clear);
+  indexlabel(s,j,j,j?16:0,-160);
+  str(TXT(4+j),j?sample(s,D->old):"原片",4);
+  text(s,4+j,18+(j?16:0),-160,j?59:75,TXT(4+j),white);
+ }
+ bankframe(s,I(0xac08));
+}
 void render(State s){
+ if(D->resumeStep==100)return; // loader redraws before preferences are restored
  initextra(s);
  int edit=MODE==1, a=clip(AXIS,0,5), k=clip(SEL,0,18);
  int x=134;
@@ -204,6 +224,7 @@ void render(State s){
  int status=mode||D->selected!=SEL||D->off!=I(0x34)||D->values[5]!=axisval(s,5);
  char *d;
  const char*title=displaypack(s,D->first?D->pack:PACK);
+ if(layout||!!D->slide!=!!D->sliding)box(s,0,0,CLIP_TOP,D->slide&&!I(0x9c)?113:640,CLIP_BOTTOM-CLIP_TOP,clear,clear);
  if(layout){
  bar(s,130,113,0,1,420,black,clear);
 
@@ -237,7 +258,7 @@ void render(State s){
  if(bankChanged)text(s,2,x,50,252,title,orange);
  int reuse=!bankChanged&&!I(0x118)&&!I(0x120)&&mag(D->dist)==ROW_STEP;
  int moved=0;
- for(int j=0;j<5;j++)moved|=row(s,physical(s,j),item(s,j),yslot(s,j),reuse);
+ for(int j=D->slide?2:0;j<5;j++)moved|=row(s,physical(s,j),item(s,j),yslot(s,j),reuse);
  if(moved)shift(s);
  }
  if(layout){
@@ -306,8 +327,7 @@ void render(State s){
  D->edit=edit;D->axis=a;D->selected=SEL;D->firstCached=D->first;D->total=TOTAL;
  D->scrolling=D->dist;D->sliding=D->slide;D->waitingCached=D->waiting;D->off=I(0x34);
  D->bankX[0]=D->bankX[1]=999;
- outbank(s);
- slidebank(s);
+ if(D->slide)outbank(s);
  if(!mode)return;
  box(s,24,0,422,640,58,black,clear);
  text(s,20,24,434,245,edit?"重置":"",white);
@@ -352,14 +372,14 @@ static void pick(State s,int k,int dir){
 static void browse(State s,int dir){
  D->old=D->pack;
  D->slide=dir;
- if(!(READY&BANK_UI))initextra(s);
- beginmotion(s,11);
+ I(0xac08)=0;
  D->err=0;
  D->pack=wrap(D->pack+dir,(COUNT?clip(COUNT,0,12):12)+1);
  D->waiting=D->pack!=PACK;
  draw();
+ beginmotion(s,18);
 }
-static int commit(State s){
+static int commit(State s,int delta){
  if(D->slide){endmotion(s);D->slide=0;draw();}
  if(!D->waiting){D->err=0;return 1;}
  flush_selection(s);
@@ -373,6 +393,9 @@ static int commit(State s){
    str(BANNER,"未找到滤镜包",14);draw();return 0;
   }
   D->pack=found;
+  // Resume on a later UI tick, after the filesystem scan stack unwinds.
+  D->resumeStep=delta;
+  draw();return 0;
  }
  D->waiting=0;
  if(D->pack<0||D->pack>COUNT||D->pack>12)return 0;
@@ -380,7 +403,9 @@ static int commit(State s){
  D->rc=0;D->saveerr=0;
  I(0x88)=D->pack;
  MODE=2;
+ D->resumeStep=100;
  loadpack(D->pack);
+ D->resumeStep=0;
  MODE=0;
  D->err=PACK!=D->pack;
  if(D->err){
@@ -415,7 +440,7 @@ static void back(State s,int undo){
  }else draw();
 }
 static void step(State s,int d){
- if(!commit(s))return;
+ if(!commit(s,d))return;
  if(D->first){
   pick(s,d>0?0:TOTAL,d);return;
  }
@@ -469,6 +494,10 @@ void keys(State s,W now){
  }
  if(!ud&&!wheel&&!lr&&!menu&&!ok&&!TOUCH&&!D->dist&&!D->slide&&
     D->pendingSave&&now-D->saveAt>=350)flush_selection(s);
+ if(D->resumeStep){
+  if(!menu&&!ok&&!ud&&!wheel&&!lr&&!TOUCH)ud=D->resumeStep;
+  D->resumeStep=0;
+ }
  if(I(0x50)){D->slide=0;I(0x50)=0;if(MODE==1)back(s,0);close_picker(s);return;}
  if(menu){D->slide=0;back(s,1);return;}
  if(D->slide&&!lr&&!ok&&!ud&&!wheel)slidebank(s);
@@ -488,7 +517,7 @@ void keys(State s,W now){
  }else if(ud||wheel){
   int d=clip(ud?ud:wheel,-18,18);
   if(mag(d)==1)step(s,d);
-  else if(commit(s)){
+  else if(commit(s,d)){
    int k=wrap((D->first?0:SEL+1)+d,TOTAL+2);
    if(!k){stopscroll(s);D->first=1;D->pack=PACK;draw();}
    else pick(s,k-1,mag(d)==2&&k-1==cursor(s)+d?d:0);
@@ -571,7 +600,7 @@ void release_touch(State s){
  int h=D->hit;
  if(h<0)return;
  if(h<19){
-  if(commit(s))pick(s,h,0);
+  if(commit(s,h+1))pick(s,h,0);
  }else if(h>=20&&h<26){
   if(D->waiting)return;
   if(MODE==1){AXIS=h-20;draw();}else enter(s,h-20);

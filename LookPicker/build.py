@@ -14,7 +14,7 @@ import version
 HERE = Path(__file__).resolve().parent
 KEY = "mods/LookPicker.mod"
 BASE = "5d17408ef273dacd4a5352ac8a7e17b1b8974351484b44c2fd21b25308b400bd"
-RELEASE = "3f50970ecb4be056c6712bd453cd15cbc7d9adf73831369d4915e41f488b49b3"
+RELEASE = "d4667468abe25446f0d1f1a6f1e4d0e557cc0457b5a8629d00fcc20d30e9f85f"
 
 
 def main():

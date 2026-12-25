@@ -1,6 +1,6 @@
 # LookPickerNext 滤镜适配源码
 
-**Sony α7C 初代 · FW 2.03 · LookPickerNext V1.0.3-release**
+**Sony α7C 初代 · FW 2.03 · LookPickerNext V1.0.5-release**
 
 本目录提供 Plus203 对滤镜界面、动画、输入和参数保存的适配源码、构建工具及模拟测试。底层滤镜加载与应用逻辑沿用 [Plus203 Patch6](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122306-Patch6) 的预编译模块。这里没有底层引擎、其他插件或索尼固件的完整源码。
 
@@ -8,7 +8,7 @@
 
 ## 独立版本
 
-[模块更新日志](CHANGELOG.md) · [独立模块发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.3-release)
+[模块更新日志](CHANGELOG.md) · [独立模块发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.5-release)
 
 在本目录执行 `python3 version.py /路径/LookPickerNext.mod`。工具先校验容器，再读取版本。已收录的历史 Patch15 文件按 SHA-256 识别，其他未知文件不会被标成当前版。核验官方文件请比对发布校验值。
 
@@ -31,13 +31,13 @@
 3. 输出写到 `out/LookPickerNext.mod`，不会写入 SD 卡。首次复现请保留 `--verify`。修改源码后可省略该选项，输入基线仍须匹配。不同工具链可能产生不同二进制。
 
 ```sh
-python3 build.py /path/to/A7C-Plus203-V1.1-26122306-Patch6-SD-21SFX.zip --verify
+python3 build.py /path/to/A7C-Plus203-V1.1-26122306-Patch6-SD-20SFX.zip --verify
 ```
 
 | 文件 | SHA-256 |
 | --- | --- |
 | Patch6 基线模块 | `5d17408ef273dacd4a5352ac8a7e17b1b8974351484b44c2fd21b25308b400bd` |
-| V1.0.3-release 输出模块 | `3f50970ecb4be056c6712bd453cd15cbc7d9adf73831369d4915e41f488b49b3` |
+| V1.0.5-release 输出模块 | `d4667468abe25446f0d1f1a6f1e4d0e557cc0457b5a8629d00fcc20d30e9f85f` |
 | 原整合版 Patch15 模块 | `4eaf3421ed38f8995bdafb0f1e4265cf7c3ac13871f73eae9710117a5f87bbe6` |
 
 ## 移植入口
@@ -50,17 +50,17 @@ python3 build.py /path/to/A7C-Plus203-V1.1-26122306-Patch6-SD-21SFX.zip --verify
 | `prefs.inc`、`packs.inc` | 分包保存、内置选择延迟写入、预览名称映射 |
 | `picker.s`、`picker.ld`、`look_style.py`、`smod.py` | 基线模块衔接、链接、重定位与容器校验 |
 
-普通滚动用机身 WidgetCmnAnimate 推进，插件按帧更新行位置。同方向输入间隔不超过 90 ms 时取 8 帧，91～240 ms 取 12 帧，超过 240 ms 或首次输入取 18 帧。连续反向取 12 帧，同一事件跨两行取 8 帧。较大跨度直接定位。首尾循环为 26 帧，换包为 11 帧。移植时需同步检查计时回退、控件生命周期及触控区域。
+普通滚动用机身 WidgetCmnAnimate 推进，插件按帧更新行位置。同方向输入间隔不超过 90 ms 时取 8 帧，91～240 ms 取 12 帧，超过 240 ms 或首次输入取 18 帧。连续反向取 12 帧，同一事件跨两行取 8 帧。较大跨度直接定位。首尾循环为 26 帧，换包为 18 帧。移植时需同步检查计时回退、控件生命周期及触控区域。
 
 其他整合版应先核对基线、结构布局、加载器、滤镜服务及按键分工。原生函数和模块偏移与 FW 2.03 及指定基线绑定。不能仅改文件名或跳过哈希检查来适配其他版本。建议先在独立分支移植交互逻辑，再接入目标工程自己的显示和输入接口。
 
 ## 可选模拟回归
 
-先构建模块。在独立 Python 环境安装 Unicorn 2.x，再传入自行合法取得的 FW 2.03 库文件。源码包不含该文件。
+先构建模块。在独立 Python 环境安装 Unicorn 2.x，再传入自行合法取得的 FW 2.03 库文件。源码包不含该文件。请另外下载 Patch26 完整安装 ZIP，供首次加载和换包测试读取其中的 12 个滤镜资源。
 
 ```sh
 python3 -m pip install 'unicorn>=2,<3'
-python3 simulate.py /path/to/libObj.so
+PLUS203_ZIP=/path/to/A7C-Plus203-V1.1-26122408-Patch26-release-SD-20SFX.zip python3 simulate.py /path/to/libObj.so
 ```
 
 模拟器执行 ARM 代码和本地库中的相关动画函数，模拟屏幕调度、控件注册、资源和文件操作。覆盖分档边界、反向、时间回绕、换包、动画中断、FL2 边框及 450 次随机输入。实际屏幕帧率、机身稳定性和不同插件共存情况仍需实机确认。

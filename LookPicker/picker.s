@@ -3,7 +3,13 @@
 .section .original,"ax"
 .global core
 core:
-.incbin "stable.bin",0,0x301a
+.incbin "stable.bin",0,0xb94
+@ Never restart the live catalog as a cold upload after a failed verify.
+b.w verify_result
+verified:
+.incbin "stable.bin",0xb98,0xbe6-0xb98
+swap_return:
+.incbin "stable.bin",0xbe6,0x301a-0xbe6
 mov r0,r3
 pop.w {r4,r5,r6,lr}
 b.w render
@@ -17,7 +23,12 @@ bl savebank
 bl swaprecord
 .incbin "stable.bin",15100,674
 bl swaprecord
-.incbin "stable.bin",15778,4622
+.incbin "stable.bin",15778,0x4ba2-15778
+scan_return:
+.incbin "stable.bin",0x4ba2,0x4bb4-0x4ba2
+@ No direct block-device access if the camera filesystem is unavailable.
+b.n scan_return
+.incbin "stable.bin",0x4bb6,20400-0x4bb6
 bl savebank
 .incbin "stable.bin",20404,916
 mov r0,r3
@@ -56,6 +67,13 @@ resume_event:
 .incbin "stable.bin",0x7bf0+72
 
 .text
+.thumb_func
+verify_result:
+cbnz r0,verify_failed
+ldr r1,[r3,#0x78]
+b.w verified
+verify_failed:
+b.w swap_return
 .thumb_func
 cleanup:
 push {r4,lr}

@@ -9,7 +9,7 @@ for hz in (30,60):
    if kind=='wrap':keys(-1)
    else:keys(horiz=1)
   else:keys(1)
-  n={'pack':11,'wrap':26}.get(kind,18)
+  n={'pack':18,'wrap':26}.get(kind,18)
   assert get(0x47c04)==n and sched['active'],kind
   keys(dt=40)
   if kind=='reverse':keys(-1)
@@ -31,20 +31,3 @@ keys(1);keys(dt=60);assert 0<get(0xaa14)<70
 keys(dt=440);assert not get(0xaa14)
 action('close');assert not sched['live']
 print('PASS stalled native frame safely stopped before time-based fallback')
-# Compare each horizontal position against the original 185 ms curve, at
-# the time represented by the frame number instead of the host key poll.
-action,keys,ns=session()
-action('open');keys(-1);keys(dt=500)
-for direction in (1,-1):
- keys(horiz=direction)
- for f in range(12):
-  t=(185*f+5)//11
-  dx=((185-t)**2*116+17112)//34225
-  x,y=ns['positions'][ns['s']+0x1638+512*2]
-  expected=18+dx*direction
-  if expected<113 and expected+75>0:
-   assert (x,y)==(expected,190),(f,x,y,expected)
-  else:assert y<0
-  keys(dt=17)
-action('close')
-print('PASS both bank directions at matched native frame positions')

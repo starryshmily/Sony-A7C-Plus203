@@ -10,24 +10,24 @@
 
 ## 下载与校验
 
-从 [Patch16 发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122406-Patch16-release) 下载完整 ZIP，并查看发布说明中的 SHA-256。在下载目录运行以下命令之一。
+从 [Patch26 发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch26-release) 下载完整 ZIP，并查看发布说明中的 SHA-256。在下载目录运行以下命令之一。
 
 **macOS**
 
 ```sh
-shasum -a 256 A7C-Plus203-V1.1-26122406-Patch16-release-SD-21SFX.zip
+shasum -a 256 A7C-Plus203-V1.1-26122408-Patch26-release-SD-20SFX.zip
 ```
 
 **Linux**
 
 ```sh
-sha256sum A7C-Plus203-V1.1-26122406-Patch16-release-SD-21SFX.zip
+sha256sum A7C-Plus203-V1.1-26122408-Patch26-release-SD-20SFX.zip
 ```
 
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\A7C-Plus203-V1.1-26122406-Patch16-release-SD-21SFX.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\A7C-Plus203-V1.1-26122408-Patch26-release-SD-20SFX.zip'
 ```
 
 命令输出的 SHA-256 应与 [SHA256SUMS](../SHA256SUMS) 中的值一致，忽略大小写。校验失败请重新下载。解压后，`SD卡根目录/MANIFEST.sha256` 列出卡端 50 个文件的校验值，不含清单自身。
@@ -36,14 +36,14 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\A7C-Plus203-V1.1-26122406-Patch16
 
 | 当前配置 | 操作 |
 | --- | --- |
-| 原样安装的 Patch15 或 26122306-Patch6 | 替换 `mods/LookPicker.mod`、`mods/MenuA7C2_sfx4.mod` 和根目录的 `MANIFEST.sha256` |
-| 已安装相同的 Patch16-release | 无需重复安装 |
+| Patch16、Patch15 或更早版本 | 先备份，再按下方完整部署。新版增加软格式化和音效服务，仅替换菜单会缺少依赖 |
+| 已安装相同的 Patch26-release | 无需重复安装 |
 | 其他已确认兼容的卡端配置 | 先独立备份原配置，再按下方完整部署。避免混用不同版本模块 |
 | 固件、引导或卡端配置不明 | 暂停写卡，先核实机型、版本与现有配置 |
 
 ## 单独替换滤镜
 
-Patch16 已含 Next V1.0.3，不需要再下载独立 MOD。仅升级滤镜时，确认视频全开门关闭，备份旧模块并移出 mods，再放入 LookPickerNext.mod。两个文件名只保留一个。单独替换不会更新机内整合包版本，请按独立发布页的 SHA-256 核对模块。回退时移出新版并恢复备份。
+Patch26 已含 Next V1.0.5，不需要再下载独立 MOD。仅升级滤镜时，确认视频全开门关闭，备份旧模块并移出 mods，再放入 LookPickerNext.mod。两个文件名只保留一个。单独替换不会更新机内整合包版本，请按独立发布页的 SHA-256 核对模块。回退时移出新版并恢复备份。
 
 ## 完整部署
 
@@ -54,8 +54,8 @@ Patch16 已含 Next V1.0.3，不需要再下载独立 MOD。仅升级滤镜时�
 ```text
 SD 卡根目录
 ├── a7c_boot/          4 个卡端引导文件
-├── mods/             13 个插件模块
-├── SOUNDS/           21 个音效文件
+├── mods/             15 个插件模块
+├── SOUNDS/           20 个音效文件
 ├── ZVC/              12 个滤镜资源文件
 ├── CROP/             裁切副本输出目录
 └── MANIFEST.sha256   卡端文件校验清单
