@@ -6,6 +6,8 @@
 
 **[下载公开版](https://github.com/starryshmily/Sony-A7C-Plus203/releases/latest)** · [安装与回退](docs/INSTALL.md) · [功能与操作](docs/FEATURES.md) · [更新日志](CHANGELOG.md) · [反馈问题](https://github.com/starryshmily/Sony-A7C-Plus203/issues/new/choose)
 
+**[Patch68 Wi-Fi 预发布版](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch68-WiFi-RO)** · 支持无线导入和滤镜识别。安卓原图缓存修复单独提供源码，尚待手机实测。
+
 | 兼容性 | 要求 |
 | --- | --- |
 | 机身 | Sony α7C 初代，型号 `ILCE-7C` |
