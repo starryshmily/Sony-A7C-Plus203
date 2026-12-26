@@ -21,3 +21,7 @@ Plus203 是面向初代 Sony α7C FW 2.03 的社区整合项目。发布包包�
 [FW 2.03 适配项目的原始声明](notices/fw203/THIRD_PARTY_NOTICES.md) 另列其研究、工具及依赖来源。该目录按适配项目提交 `12801d5` 保留原文，文中的「本项目」指该适配项目。[上游源码清单](notices/fw203/SOURCE_MANIFEST.sha256) 仅用于追溯该提交。校验 Plus203 卡端文件请使用[本版清单](MANIFEST.sha256)。
 
 如署名、来源或许可记录有误，请通过 [Issues](https://github.com/starryshmily/Sony-A7C-Plus203/issues) 提供涉及的文件名、发布版本和原始来源链接，以便核对和修订。
+
+## 相机双曝
+
+DblExp.mod 基于 [A7C LOOK v0.11.14](https://github.com/zxc8023xiao-cell/a7c-look-focus-dualexp) 的双曝源码适配 FW 2.03，感谢原作者与社区移植测试者。原项目自研部分采用 [MIT 许可](notices/dblexp/LICENSE)。[上游说明](notices/dblexp/NOTICE.md) 中的 FW 2.00 适用范围指原项目。上游引用的 JPEG 编解码头文件 fp_jpeg.h 未单列许可证。本包仅包含适配后的双曝模块，未附第三方移植包及其源码。

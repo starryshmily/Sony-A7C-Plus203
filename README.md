@@ -11,7 +11,7 @@
 | 机身 | Sony α7C 初代，型号 `ILCE-7C` |
 | 原厂固件 | **Ver. 2.03**，可在「设置 → 版本 → 机身」查看 |
 | 安装前提 | 机身已安装兼容的 SD-Boot，使用可正常启动的 FAT32 卡 |
-| 公开版本 | [V1.1（26122408-Patch63-release）](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch63-release) · [ZIP 校验值](SHA256SUMS) · [卡端文件清单](MANIFEST.sha256) |
+| 公开版本 | [V1.1（26122408-Patch64-release）](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch64-release) · [ZIP 校验值](SHA256SUMS) · [卡端文件清单](MANIFEST.sha256) |
 
 [钩子检查报告](HOOKS.md) 记录各模块声明的写入区间及相对上一公开版的变化。
 
@@ -25,7 +25,9 @@
 
 ## 本版更新
 
-**V1.1（26122408-Patch63-release）**　　修复已删除滤镜包重启后再次出现的问题，整合 G24 驱动，调整触控翻页和全开门状态提示，增加轮换启动日志。
+**V1.1（26122408-Patch64-release）**　新增[相机双曝](docs/FEATURES.md#相机双曝)。在原生 Mods 第一页「画幅遮罩」下方选择合成模式。第一张正常保存，第二张 JPEG 保存为合成图。
+
+**升级前请将旧 mods 整个移出卡。** 音效后台服务已并入菜单服务，旧版 SfxCore.mod 不能与新版混装。
 
 **首次选择外部滤镜包**　首行选「扫描」并按 OK，再左右选包并按 OK 载入。机身若仍加载内部旧驱动，仅更新卡端文件可能无法解决 JPEG 微调差异。详见[验证范围](docs/FEATURES.md#验证范围)。
 
@@ -33,7 +35,7 @@
 
 | 用途 | 发布附件 |
 | --- | --- |
-| 完整安装或升级 | [A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122408-Patch63-release/A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip) |
+| 完整安装或升级 | [A7C-Plus203-V1.1-26122408-Patch64-release-SD-20SFX.zip](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122408-Patch64-release/A7C-Plus203-V1.1-26122408-Patch64-release-SD-20SFX.zip) |
 
 整合包内的 `LookPicker.mod` 使用 V1.0.6-debug 滤镜列表修订版。此前单独发布的 [V1.0.5 模块与源码](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/LookPickerNext-V1.0.5-release) 不含本次扫描修复，请勿覆盖整合包中的模块。
 
@@ -43,6 +45,7 @@
 
 | 场景 | 主要功能 |
 | --- | --- |
+| 相机双曝 | 五种合成模式、40% 取景残影、连续两张组或单次停止 |
 | 取景与构图 | 背屏 60 fps、直方图与水平仪同显、屏幕校色、九种画幅遮罩 |
 | 存储卡 | 软格式化、清理后自动申请影像数据库修复 |
 | 色彩与拍摄 | 机内滤镜、美肤效果、对焦包围、20 种可试听的快门音效 |
@@ -60,7 +63,7 @@
 ## 快速开始
 
 1. 确认机型、固件和引导状态，备份整卡。若之前使用过视频全开门，请先确认已正常关闭。
-2. 下载 [Patch63 完整 ZIP](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122408-Patch63-release/A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip)，按[安装指南](docs/INSTALL.md)选择升级或完整部署。GitHub 自动生成的 `Source code` 压缩包不含卡端安装文件。
+2. 下载 [Patch64 完整 ZIP](https://github.com/starryshmily/Sony-A7C-Plus203/releases/download/V1.1-26122408-Patch64-release/A7C-Plus203-V1.1-26122408-Patch64-release-SD-20SFX.zip)，按[安装指南](docs/INSTALL.md)选择升级或完整部署。GitHub 自动生成的 `Source code` 压缩包不含卡端安装文件。
 3. 安全弹出后关机装卡。开机确认拍摄参数与按键正常，在「设置 → 版本 → 插件」核对构建号。
 
 > [!WARNING]

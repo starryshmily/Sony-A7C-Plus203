@@ -4,11 +4,16 @@
 
 仅检查模块声明，无法排除运行时动态写入或事件处理冲突。区间含起点、不含终点。
 
-## 与 A7C-Plus203-V1.1-26122408-Patch39-release-SD-20SFX.zip 对比
+## 与 A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip 对比
 
+- 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #1
 - 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #2
 - 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #3
 - 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #4
+- 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #5
+- 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #6
+- 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #7
+- 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #8
 
 ## 地址登记表
 
@@ -16,6 +21,7 @@
 |---|---:|---|---:|---|---|
 | mods/AlbumSwipe.mod | — | 无声明 | 0 | — | — |
 | mods/AspectCrop.mod | — | 无声明 | 0 | — | — |
+| mods/DblExp.mod | — | 无声明 | 0 | — | — |
 | mods/DualHud203.mod | 1 | 0x062E979A–0x062E97A6 | 12 | libObj.so | 0x5E979A |
 | mods/DualHud203.mod | 2 | 0x15E2B0A8–0x15E2B0B0 | 8 | viewUnified2.so | 0x8450A8 |
 | mods/DualHud203.mod | 3 | 0x15E2AEE8–0x15E2AEF0 | 8 | viewUnified2.so | 0x844EE8 |
@@ -40,8 +46,9 @@
 | mods/PlaybackFocus.mod | 3 | 0x04B1557C–0x04B15588 | 12 | libInfraFsys.so | 0x1E57C |
 | mods/RearLcd60fps.mod | — | 无声明 | 0 | — | — |
 | mods/ScreenCal.mod | 1 | 0x065A18B2–0x065A18BC | 10 | libObj.so | 0x8A18B2 |
-| mods/SfxCore.mod | — | 无声明 | 0 | — | — |
 | mods/Shortcut.mod | — | 无声明 | 0 | — | — |
 | mods/ShutterSound.mod | — | 无声明 | 0 | — | — |
 | mods/SoftFormat.mod | — | 无声明 | 0 | — | — |
 | mods/SoundList.mod | — | 无声明 | 0 | — | — |
+
+双曝模块运行时使用的写卡与取景更新位置已另行与声明区间比对，未发现直接重叠。运行时并发行为仍需实机验证。

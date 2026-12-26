@@ -10,34 +10,36 @@
 
 ## 下载与校验
 
-从 [Patch63 发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch63-release) 下载完整 ZIP，并查看发布说明中的 SHA-256。在下载目录运行以下命令之一。
+从 [Patch64 发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch64-release) 下载完整 ZIP，并查看发布说明中的 SHA-256。在下载目录运行以下命令之一。
 
 **macOS**
 
 ```sh
-shasum -a 256 A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip
+shasum -a 256 A7C-Plus203-V1.1-26122408-Patch64-release-SD-20SFX.zip
 ```
 
 **Linux**
 
 ```sh
-sha256sum A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip
+sha256sum A7C-Plus203-V1.1-26122408-Patch64-release-SD-20SFX.zip
 ```
 
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\A7C-Plus203-V1.1-26122408-Patch64-release-SD-20SFX.zip'
 ```
 
 命令输出的 SHA-256 应与 [SHA256SUMS](../SHA256SUMS) 中的值一致，忽略大小写。校验失败请重新下载。解压后，`SD卡根目录/MANIFEST.sha256` 列出卡端 52 个文件的校验值，不含清单自身和运行时会改变的四份日志。
 
 ## 选择升级方式
 
+**不可合并新旧 mods 文件夹。** Patch64 已将 SfxCore.mod 的功能并入菜单模块。请先将旧 mods 整体移出卡，再复制新版，确认只有 16 个模块。
+
 | 当前配置 | 操作 |
 | --- | --- |
-| Patch39 或更早版本 | 先备份，再按下方完整部署。请使用同一版本的模块和清单 |
-| 已安装相同的 Patch63-release | 无需重复安装 |
+| Patch63 或更早版本 | 先备份，再按下方完整部署。请使用同一版本的模块和清单 |
+| 已安装相同的 Patch64-release | 无需重复安装 |
 | 其他已确认兼容的卡端配置 | 先独立备份原配置，再按下方完整部署。避免混用不同版本模块 |
 | 固件、引导或卡端配置不明 | 暂停写卡，先核实机型、版本与现有配置 |
 
