@@ -1,5 +1,10 @@
 # 更新日志
 
+## 安装说明与 Patch68 打包修订
+
+- 增加 [SD-Boot 首次安装专区](docs/SD-BOOT.md)，区分首次安装、卡端升级与卸载。
+- Patch68 相机包补齐四份 512 字节启动日志模板，保留已有日志。原有 53 个卡端文件未改动。Patch64 正式版已含日志，无需重新下载。
+
 ## V1.1（26122408-Patch68-WiFi-RO） · Wi-Fi 导入与滤镜识别测试版
 
 适用于已安装兼容 SD-Boot 的初代 Sony α7C（ILCE-7C）FW 2.03。**日常使用建议保留 [Patch64 正式版](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch64-release)。**
