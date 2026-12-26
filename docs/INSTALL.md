@@ -10,40 +10,42 @@
 
 ## 下载与校验
 
-从 [Patch39 发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch39-release) 下载完整 ZIP，并查看发布说明中的 SHA-256。在下载目录运行以下命令之一。
+从 [Patch63 发布页](https://github.com/starryshmily/Sony-A7C-Plus203/releases/tag/V1.1-26122408-Patch63-release) 下载完整 ZIP，并查看发布说明中的 SHA-256。在下载目录运行以下命令之一。
 
 **macOS**
 
 ```sh
-shasum -a 256 A7C-Plus203-V1.1-26122408-Patch39-release-SD-20SFX.zip
+shasum -a 256 A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip
 ```
 
 **Linux**
 
 ```sh
-sha256sum A7C-Plus203-V1.1-26122408-Patch39-release-SD-20SFX.zip
+sha256sum A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip
 ```
 
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\A7C-Plus203-V1.1-26122408-Patch39-release-SD-20SFX.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\A7C-Plus203-V1.1-26122408-Patch63-release-SD-20SFX.zip'
 ```
 
-命令输出的 SHA-256 应与 [SHA256SUMS](../SHA256SUMS) 中的值一致，忽略大小写。校验失败请重新下载。解压后，`SD卡根目录/MANIFEST.sha256` 列出卡端 52 个文件的校验值，不含清单自身。
+命令输出的 SHA-256 应与 [SHA256SUMS](../SHA256SUMS) 中的值一致，忽略大小写。校验失败请重新下载。解压后，`SD卡根目录/MANIFEST.sha256` 列出卡端 52 个文件的校验值，不含清单自身和运行时会改变的四份日志。
 
 ## 选择升级方式
 
 | 当前配置 | 操作 |
 | --- | --- |
-| Patch37 或更早版本 | 先备份，再按下方完整部署。请使用同一版本的模块和清单 |
-| 已安装相同的 Patch39-release | 无需重复安装 |
+| Patch39 或更早版本 | 先备份，再按下方完整部署。请使用同一版本的模块和清单 |
+| 已安装相同的 Patch63-release | 无需重复安装 |
 | 其他已确认兼容的卡端配置 | 先独立备份原配置，再按下方完整部署。避免混用不同版本模块 |
 | 固件、引导或卡端配置不明 | 暂停写卡，先核实机型、版本与现有配置 |
 
-## 单独替换滤镜
+## 保留个人滤镜包
 
-Patch39 已含 Next V1.0.5，不需要再下载独立 MOD。仅升级滤镜时，确认视频全开门关闭，备份旧模块并移出 mods，再放入 LookPickerNext.mod。两个文件名只保留一个。单独替换不会更新机内整合包版本，请按独立发布页的 SHA-256 核对模块。回退时移出新版并恢复备份。
+整合包已包含滤镜模块。请勿再安装独立版 LookPickerNext.mod。卡上的 G24 文件不会自动证明机身已加载该驱动。本包只用于 SD 卡部署。
+
+如已自行管理滤镜包，请保留卡上 ZVC 目录，跳过下方 ZVC 的移出和复制步骤。个人资源可能与默认清单不同。
 
 ## 完整部署
 
@@ -53,7 +55,7 @@ Patch39 已含 Next V1.0.5，不需要再下载独立 MOD。仅升级滤镜时�
 
 ```text
 SD 卡根目录
-├── a7c_boot/          4 个卡端引导文件
+├── a7c_boot/          4 个卡端引导文件和 4 个空白日志
 ├── mods/             16 个插件模块
 ├── SOUNDS/           20 个音效文件
 ├── ZVC/              12 个滤镜资源文件
@@ -73,6 +75,12 @@ SD 卡根目录
 3. 第三次按 **MENU**，重新打开菜单。此时可进入「相机设置 1 → 拍摄辅助 → 美肤效果」或「设置 → 版本 → 插件」。
 
 两个入口共用这一次操作，无需分别重复。根据实机反馈，后续日常使用和正常重启后，打开一次菜单即可。
+
+## 导出启动日志
+
+异常后请尽量避免反复开机。关机并等待写卡灯熄灭，用读卡器从原卡 `a7c_boot/` 复制 `B580.LOG` 至 `B583.LOG`，一并压缩，附上档位、最后一次操作和屏幕提示。升级前请先保存旧日志。
+
+四个文件各 512 字节，轮换记录最近四次有记录的启动。菜单服务启动后首分钟内最多记录八个时间点，包括按键事件编号、菜单和全开门状态。过早中断可能没有记录。请保留包内预置文件，缺失时插件不会自动新建。
 
 ## 故障处理
 

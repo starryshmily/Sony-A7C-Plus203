@@ -4,12 +4,11 @@
 
 仅检查模块声明，无法排除运行时动态写入或事件处理冲突。区间含起点、不含终点。
 
-## 与 A7C-Plus203-V1.1-26122408-Patch37-release-SD-20SFX.zip 对比
+## 与 A7C-Plus203-V1.1-26122408-Patch39-release-SD-20SFX.zip 对比
 
 - 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #2
 - 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #3
 - 地址与长度不变，补丁记录更新 mods/MenuA7C2_sfx4.mod #4
-- 变更 mods/MenuA7C2_sfx4.mod #5 viewUnified2.so+0x47FC84 (0x15A65C84, 8 B) → libObj.so+0xA04B04 (0x06704B04, 8 B)（含补丁记录比较）
 
 ## 地址登记表
 
